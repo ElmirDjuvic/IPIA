@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kursevi IPI</title>
+  <link rel="stylesheet" href="css/izgled.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body>
+  <div class="okvir">
+    <header>
+      <a href="index.html"><img src="slike/logo-ipi.png" alt="Internacionalna poslovno-informaciona akademija Tuzla"></a>
+    </header>
+    <nav aria-label="Glavni meni">
+      <ul>
+        <li><a href="o-kursevima.html" target="sadrzaj">O kursevima</a></li>
+        <li><a href="popis.html" target="sadrzaj">Popis kurseva</a></li>
+        <li><a href="raspored.html" target="sadrzaj">Raspored kurseva</a></li>
+        <li class="ima-podmeni">
+          <a href="studentfunzone.html" target="sadrzaj">Student Fun Zone</a>
+          <div class="podmeni">
+            <a href="bingo.html" target="sadrzaj">Bingo</a>
+            <a href="kviz.html" target="sadrzaj">Kviz</a>
+            <a href="whiteboard.html" target="sadrzaj">Interaktivni Whiteboard</a>
+            <a href="visual-board.html" target="sadrzaj">Visual Board</a>
+            <a href="kanban.html" target="sadrzaj">Kanban Board</a>
+            <a href="akvarij.html" target="sadrzaj">Akvarij</a>
+          </div>
+        </li>
+        <li><a href="kontakt.html" target="sadrzaj">Kontakt</a></li>
+      </ul>
+    </nav>
+    <iframe id="sadrzaj" name="sadrzaj" title="Sadržaj stranice" src="o-kursevima.html"></iframe>
+    <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+  </div>
+  <script>
+    // Okvir (framework): sve stranice se učitavaju u iframe, a adresa pamti otvorenu stranicu (#bingo...)
+    var okvir = document.getElementById('sadrzaj');
+    var linkovi = document.querySelectorAll('nav a[target=sadrzaj]');
+    function oznaci(ime) {
+      linkovi.forEach(function (a) {
+        a.classList.toggle('aktivna', a.getAttribute('href') === ime + '.html');
+      });
+    }
+    function ucitaj() {
+      var ime = location.hash.slice(1) || 'o-kursevima';
+      if (!/^[a-z-]+$/.test(ime)) ime = 'o-kursevima';
+      okvir.src = ime + '.html';
+      oznaci(ime);
+    }
+    linkovi.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        location.hash = a.getAttribute('href').replace('.html', '');
+      });
+    });
+    window.addEventListener('hashchange', ucitaj);
+    ucitaj();
+  </script>
+</body>
+</html>
