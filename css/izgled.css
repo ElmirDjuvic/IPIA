@@ -1,0 +1,126 @@
+/* IPI Akademija – zajednički stil (osnova: izgled.css sa vježbi, nadograđen) */
+:root{--crvena:#c30f10;--tamna-crvena:#9d0c0d;--siva:#7b7775;--tekst:#484645;--svijetla:#f3f1f0;--obrub:#d9d4d2}
+*{box-sizing:border-box}
+html{background:var(--siva)}
+body{margin:0;font:13px/1.6 Verdana,Arial,sans-serif;color:var(--tekst)}
+a,a:visited{color:var(--crvena);font-weight:bold}
+a:hover{color:var(--tamna-crvena)}
+h1,h2,h3{color:var(--crvena);margin:.3em 0 .5em}
+
+/* ---------- OKVIR (index.html) ---------- */
+.okvir{width:84%;max-width:1150px;margin:0 auto;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)}
+.okvir header{padding:8px 0}
+.okvir header img{margin:6px 0 6px 30px;max-width:90%;height:auto}
+.okvir nav{background:var(--crvena)}
+.okvir nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.okvir nav li{position:relative}
+.okvir nav a{display:block;color:#fff;padding:12px 20px;text-transform:uppercase;text-decoration:none;font-size:12px;transition:background .2s}
+.okvir nav a:hover,.okvir nav a.aktivna{background:var(--tamna-crvena);color:#fff}
+.okvir nav .podmeni{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;
+  border-top:3px solid var(--tamna-crvena);box-shadow:0 8px 18px rgba(0,0,0,.3);z-index:50;flex-direction:column}
+.okvir nav li:hover>.podmeni,.okvir nav li:focus-within>.podmeni{display:flex}
+.okvir nav .podmeni a{color:var(--crvena);text-transform:none;font-size:13px;border-bottom:1px solid #eee;padding:10px 18px}
+.okvir nav .podmeni a:hover{background:#f7dcdc;color:var(--tamna-crvena)}
+.okvir nav .ima-podmeni>a::after{content:" ▾"}
+#sadrzaj{display:block;width:100%;height:calc(100vh - 150px);min-height:620px;border:0;border-bottom:2px solid var(--crvena);background:#fff}
+.okvir footer,body>footer{padding:15px 10px;background:var(--siva);color:#fff;text-align:center}
+
+/* ---------- UNUTARNJE STRANICE ---------- */
+body.unutra{background:#fff}
+.unutra article{padding:20px 40px 30px}
+.unutra article>img{float:right;margin:0 0 15px 15px;max-width:40%;height:auto;border:1px solid var(--obrub);padding:3px}
+.unutra>footer{margin-top:10px}
+table{border-collapse:collapse}
+td,th{font-size:12px;border:1px solid #6d6c6c;padding:5px 6px}
+th{color:#6d6c6c;background:#f7dcdc;height:30px}
+tr:nth-child(odd) td{background:#f0eeed}
+
+/* ---------- DUGMAD, TRAKE, POP-UP ---------- */
+button,.dugme{background:var(--crvena);color:#fff;font:bold 13px Verdana,Arial,sans-serif;border:0;padding:9px 18px;border-radius:6px;cursor:pointer;transition:background .2s,transform .1s}
+button:hover{background:var(--tamna-crvena)}
+button:active{transform:translateY(1px)}
+button.sekundarno{background:#8b8685}
+button.sekundarno:hover{background:#625e5d}
+.traka{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--svijetla);border-left:4px solid var(--crvena);padding:10px 14px;margin:12px 0;border-radius:4px}
+.traka label{font-weight:bold;width:auto}
+.traka input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--obrub);cursor:pointer}
+.alati{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999}
+.modal-content{background:#fff;width:min(92%,380px);margin:15vh auto 0;padding:22px;border-radius:8px;border-top:5px solid var(--crvena)}
+.modal-content input{width:100%;padding:9px;margin:6px 0;border:1px solid #aaa;border-radius:4px;font:inherit}
+.modal-buttons{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.greska{color:var(--crvena);min-height:1.2em;font-size:12px;margin:0}
+.napomena{font-size:11px;color:#777}
+
+/* ---------- KARTICE (Student Fun Zone) ---------- */
+.kartice{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;clear:both;margin-top:18px}
+.kartica{display:block;text-decoration:none;background:var(--svijetla);border:1px solid var(--obrub);border-bottom:4px solid var(--crvena);padding:18px;border-radius:6px;color:var(--tekst);transition:transform .15s,box-shadow .15s}
+.kartica:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.kartica .ikona{font-size:34px;display:block}
+.kartica b{color:var(--crvena);display:block;margin:6px 0 2px}
+
+/* ---------- BINGO ---------- */
+#bingo-tabla{margin:14px auto;border:3px solid #000}
+#bingo-tabla td{width:120px;height:92px;border:2px solid #000;text-align:center;font-size:13px;padding:6px;cursor:pointer;background:#fff!important;transition:background .15s;user-select:none}
+#bingo-tabla td:hover{background:#fbeaea!important}
+#bingo-tabla td.oznaceno{background:#f4b9b9!important;text-decoration:line-through;color:#7a1010}
+#bingo-tabla td.slobodno{font-weight:bold;background:#f7dcdc!important;text-decoration:none}
+#bingo-poruka{text-align:center;font-size:26px;letter-spacing:6px;color:var(--crvena);min-height:36px;font-weight:bold}
+.centar{text-align:center}
+
+/* ---------- KVIZ ---------- */
+#kviz-forma{max-width:640px;margin:0 auto}
+#kviz-forma .pitanje{border-bottom:1px solid var(--obrub);padding:4px 0 8px}
+#kviz-forma h3{font-size:14px;color:var(--tekst)}
+#kviz-forma label{display:block;width:auto;padding:3px 6px;border-radius:4px}
+.tacno{background:#d8f0d4}.netacno{background:#f9d6d6}
+#kviz-rezultat{font-weight:bold;font-size:16px;text-align:center;margin:12px 0;color:var(--crvena)}
+
+/* ---------- WHITEBOARD ---------- */
+#tabla{background:#fff;border:1px solid #999;box-shadow:0 4px 12px rgba(0,0,0,.25);touch-action:none;max-width:100%;cursor:url('../slike/marker.png') 0 30,crosshair;display:block;margin:0 auto}
+
+/* ---------- VISUAL BOARD ---------- */
+#vb{position:relative;width:100%;max-width:900px;height:480px;margin:0 auto;background:#c9a56e;border:10px solid #7a5a2e;border-radius:4px;overflow:hidden;
+  background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1px);background-size:14px 14px}
+.stavka{position:absolute;cursor:grab;user-select:none;touch-action:none;box-shadow:2px 3px 8px rgba(0,0,0,.35)}
+.stavka .pin{position:absolute;top:-8px;right:-8px;width:24px;height:24px;padding:0;border-radius:50%;font-size:12px;line-height:24px;display:none}
+.stavka:hover .pin{display:block}
+.note{width:150px;min-height:120px;padding:12px;font-size:14px;font-family:'Comic Sans MS',cursive}
+.color1{background:#fff59d}.color2{background:#ffcc80}.color3{background:#f48fb1}.color4{background:#a5d6a7}.color5{background:#90caf9}.color6{background:#ce93d8}
+.slika{background:#fff;padding:8px 8px 22px}.slika img{width:140px;display:block;float:none;margin:0;border:0;padding:0}
+.citat{width:220px;padding:14px;background:#fff;border-left:5px solid var(--crvena);font-style:italic}
+
+/* ---------- KANBAN ---------- */
+.ploca{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.kolona{background:var(--svijetla);border-top:4px solid var(--crvena);border-radius:4px;padding:10px;min-height:300px}
+.kolona h2{font-size:15px;text-align:center;margin:0 0 10px}
+.zadatak{background:#fff;border:1px solid var(--obrub);border-left:4px solid var(--crvena);padding:10px;margin-bottom:8px;border-radius:4px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.15);display:flex;justify-content:space-between;gap:6px}
+.zadatak.vucem{opacity:.4}
+.zadatak .x{background:none;color:#999;padding:0 4px;font-size:16px}
+.zadatak .x:hover{color:var(--crvena);background:none}
+.lista{min-height:240px}
+
+/* ---------- AKVARIJ ---------- */
+#soba{padding:16px;background:#7b7775;border-radius:6px}
+#akvarij{position:relative;width:100%;height:480px;overflow:hidden;border:6px solid #e8f1f5;border-radius:10px;box-shadow:inset 0 0 25px rgba(0,0,0,.3);touch-action:none}
+#pijesak{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(#e6cf94,#c9ac66);border-top:3px solid #d9bf7c;z-index:1}
+.zona{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.65);z-index:0;font-size:10px;color:rgba(255,255,255,.85);padding:2px 6px;pointer-events:none}
+.zone-sakrij .zona{display:none}
+.zivo{position:absolute;z-index:3;cursor:grab;user-select:none;touch-action:none;line-height:1;transition:filter .15s}
+.zivo.oznacen{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #c30f10)}
+.zivo .unutra-s{display:block;transform-origin:center}
+.zivo.dekor{z-index:2}
+.mjehur{position:absolute;bottom:60px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.25);animation:gore 6s linear forwards;z-index:4;pointer-events:none}
+@keyframes gore{to{transform:translateY(-440px);opacity:0}}
+.hrana{position:absolute;width:6px;height:6px;border-radius:50%;background:#8a5a2b;z-index:3}
+.paleta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.paleta button{background:#fff;color:var(--tekst);border:1px solid var(--obrub);padding:5px 9px;font-size:13px}
+.paleta button:hover{background:#f7dcdc}
+.paleta .em{font-size:20px;vertical-align:middle}
+
+@media (max-width:820px){
+  .okvir{width:100%}.okvir nav a{padding:10px 12px}.unutra article{padding:14px}
+  .unutra article>img{float:none;max-width:100%}.ploca{grid-template-columns:1fr}
+  #bingo-tabla td{width:64px;height:70px;font-size:10px;padding:2px}
+}
+@media print{.alati,.traka,.paleta{display:none!important}}
