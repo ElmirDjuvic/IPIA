@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Board</title>
+  <script src="js/okvir.js"></script>
+  <link rel="stylesheet" href="css/izgled.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body class="unutra">
+<article>
+<h2>📌 Visual Board</h2>
+<div class="traka">
+  <button type="button" id="bBiljeska">+ Post-it</button>
+  <button type="button" id="bSlika">+ Slika</button>
+  <button type="button" id="bCitat">+ Citat</button>
+  <button type="button" id="bSpremi" class="sekundarno">💾 Spremi ploču</button>
+  <button type="button" id="bOcisti" class="sekundarno">Očisti ploču</button>
+  <span class="napomena" id="status"></span>
+</div>
+<div id="podrucje"><div id="vb"></div></div>
+<div class="alati" id="alati"></div>
+</article>
+<footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="js/alati.js"></script>
+<script src="js/visual-board.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaktivni Whiteboard</title>
+  <script src="js/okvir.js"></script>
+  <link rel="stylesheet" href="css/izgled.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body class="unutra">
+<article>
+<h2>🖊️ Interaktivni Whiteboard</h2>
+<div class="traka">
+  <label for="boja">Boja:</label><input type="color" id="boja" value="#c30f10">
+  <label for="cetka">Četka:</label><input type="range" id="cetka" min="1" max="30" value="4">
+  <button type="button" id="gumica">Briši</button>
+  <button type="button" id="ocisti" class="sekundarno">Čista ploča</button>
+  <button type="button" id="snimiPng">🖼️ Snimi kao PNG</button>
+</div>
+<div id="podrucje"><canvas id="tabla" width="900" height="500"></canvas></div>
+<div class="alati" id="alati"></div>
+</article>
+<footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="js/alati.js"></script>
+<script src="js/whiteboard.js"></script>
+</body>
+</html>
