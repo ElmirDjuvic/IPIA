@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akvarij</title>
+  <script src="js/okvir.js"></script>
+  <link rel="stylesheet" href="css/izgled.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body class="unutra">
+<article>
+<h2>🐠 Interaktivni akvarij</h2>
+<p>Klikni na ribu ili dekoraciju da je dodaš. <strong>Povuci</strong> je mišem ili prstom da je premjestiš, a <strong>dvaput klikni</strong> (ili odaberi i pritisni Obriši) da je ukloniš. Svaka riba pliva u svojoj zoni staništa.</p>
+<div class="traka paleta" id="ribe"><strong>Ribe:</strong></div>
+<div class="traka paleta" id="ostalo"><strong>Morska bića:</strong></div>
+<div class="traka paleta" id="dekor"><strong>Biljke i dekoracije:</strong></div>
+<div class="traka">
+  <label for="voda">Voda:</label><input type="color" id="voda" value="#4aa8d8">
+  <span class="paleta" id="vodePredlosci"></span>
+  <label for="sobaBoja">Pozadina:</label><input type="color" id="sobaBoja" value="#7b7775">
+</div>
+<div class="traka">
+  <button type="button" id="hrana">🍤 Nahrani</button>
+  <button type="button" id="pauza" class="sekundarno">⏸ Pauza</button>
+  <button type="button" id="zone" class="sekundarno">Zone staništa</button>
+  <button type="button" id="brisi" class="sekundarno">🗑️ Obriši odabrano</button>
+  <button type="button" id="ocisti" class="sekundarno">Isprazni akvarij</button>
+  <button type="button" id="png">🖼️ Snimi kao PNG</button>
+  <span class="napomena" id="brojac"></span>
+</div>
+<div id="soba"><div id="akvarij">
+  <div class="zona" id="z1" style="top:30%">POVRŠINA</div>
+  <div class="zona" id="z2" style="top:62%">SREDINA</div>
+  <div class="zona" style="bottom:64px;border-top:0">DNO</div>
+  <div id="pijesak"></div>
+</div></div>
+<div class="alati" id="alati"></div>
+</article>
+<footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="js/alati.js"></script>
+<script src="js/akvarij.js"></script>
+</body>
+</html>
