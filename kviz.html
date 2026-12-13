@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kviz</title>
+  <script src="js/okvir.js"></script>
+  <link rel="stylesheet" href="css/izgled.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body class="unutra">
+<article>
+<div id="podrucje">
+  <h1 class="centar" style="letter-spacing:10px">K V I Z</h1>
+  <p class="centar">Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i osnovama weba.</p>
+  <p class="centar">Odaberite tačan odgovor(e) za svako pitanje. Neki mogu imati više tačnih opcija!</p>
+  <form id="kviz-forma">
+    <div class="pitanje"><h3>1. Šta je skraćenica HTML?</h3>
+      <label><input type="radio" name="q1" data-t="1"> HyperText Markup Language</label>
+      <label><input type="radio" name="q1"> HighText Markdown Language</label>
+      <label><input type="radio" name="q1"> HyperText Makeup Language</label></div>
+    <div class="pitanje"><h3>2. Koje se oznake koriste za izradu popisa u HTML-u?</h3>
+      <label><input type="checkbox" name="q2" data-t="1"> &lt;ul&gt;</label>
+      <label><input type="checkbox" name="q2" data-t="1"> &lt;ol&gt;</label>
+      <label><input type="checkbox" name="q2" data-t="1"> &lt;li&gt;</label>
+      <label><input type="checkbox" name="q2"> &lt;br&gt;</label></div>
+    <div class="pitanje"><h3>3. Koja se oznaka koristi za umetanje slike?</h3>
+      <label><input type="radio" name="q3"> &lt;image&gt;</label>
+      <label><input type="radio" name="q3" data-t="1"> &lt;img&gt;</label>
+      <label><input type="radio" name="q3"> &lt;src&gt;</label></div>
+    <div class="pitanje"><h3>4. Koji od sljedećih su valjani HTML atributi?</h3>
+      <label><input type="checkbox" name="q4" data-t="1"> href</label>
+      <label><input type="checkbox" name="q4" data-t="1"> src</label>
+      <label><input type="checkbox" name="q4"> bold</label>
+      <label><input type="checkbox" name="q4" data-t="1"> alt</label></div>
+    <div class="pitanje"><h3>5. Koji je ispravan način za stvaranje linkova u HTML-u?</h3>
+      <label><input type="radio" name="q5"> &lt;a url="example.com"&gt;Click&lt;/a&gt;</label>
+      <label><input type="radio" name="q5" data-t="1"> &lt;a href="example.com"&gt;Click&lt;/a&gt;</label>
+      <label><input type="radio" name="q5"> &lt;link&gt;Click&lt;/link&gt;</label></div>
+  </form>
+  <p id="kviz-rezultat"></p>
+  <p class="napomena centar">Created by [Ime Prezime] | Web programiranje</p>
+</div>
+<div class="alati" id="alati">
+  <button type="button" id="provjeri">Provjerite odgovore</button>
+  <button type="button" id="ponovo" class="sekundarno">🔄 Ponovi kviz</button>
+</div>
+</article>
+<footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="js/alati.js"></script>
+<script src="js/kviz.js"></script>
+</body>
+</html>
