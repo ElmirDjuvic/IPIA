@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban Board</title>
+  <script src="js/okvir.js"></script>
+  <link rel="stylesheet" href="css/izgled.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body class="unutra">
+<article>
+<h2>🗂️ Kanban Board</h2>
+<div class="traka">
+  <button type="button" id="dodajBtn">+ Dodaj zadatak</button>
+  <button type="button" id="ocistiBtn" class="sekundarno">Očisti ploču</button>
+  <button type="button" id="pngBtn">🖼️ Snimi kao PNG</button>
+</div>
+<div id="podrucje">
+  <div class="ploca">
+    <div class="kolona" data-status="todo"><h2>To Do</h2><div class="lista"></div></div>
+    <div class="kolona" data-status="progress"><h2>In Progress</h2><div class="lista"></div></div>
+    <div class="kolona" data-status="done"><h2>Done</h2><div class="lista"></div></div>
+  </div>
+</div>
+<div class="alati" id="alati"></div>
+<div class="modal" id="zadatakModal"><div class="modal-content">
+  <h3>Dodaj zadatak</h3>
+  <input type="text" id="zadatakInput" placeholder="Vaš zadatak…" maxlength="120">
+  <div class="modal-buttons"><button type="button" id="modalDodaj">Dodaj</button><button type="button" id="modalPonisti" class="sekundarno">Poništi</button></div>
+</div></div>
+</article>
+<footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="js/alati.js"></script>
+<script src="js/kanban.js"></script>
+</body>
+</html>
